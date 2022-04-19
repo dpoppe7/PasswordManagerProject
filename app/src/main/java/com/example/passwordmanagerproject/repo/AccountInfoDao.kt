@@ -6,7 +6,7 @@ import com.example.passwordmanagerproject.model.Account
 import javax.security.auth.Subject
 
 @Dao
-interface PasswordRepository {
+interface AccountInfoDao {
 
     @Query("SELECT * FROM Account WHERE id = :id")
     fun getAccount(id: Long): LiveData<Account?>

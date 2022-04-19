@@ -1,0 +1,49 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="30dp">
+
+    <TextView
+        android:id="@+id/account_textview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/account"
+        style="@style/TextView"/>
+
+    <EditText
+        android:id="@+id/account_editText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/account_hint"
+        style="@style/EditView"/>
+
+    <TextView
+        android:id="@+id/username_textview"
+        android:paddingTop="20sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/username"
+        style="@style/TextView"/>
+
+    <EditText
+        android:id="@+id/username_editText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/username_hint"
+        style="@style/EditView"/>
+
+    <TextView
+        android:id="@+id/password_textview"
+        android:paddingTop="20sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/password"
+        style="@style/TextView"/>
+
+    <EditText
+        android:id="@+id/password_editText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/EditView"/>
+</LinearLayout>

@@ -15,8 +15,14 @@
         <item name="android:textColor">@color/black</item>
     </style>
 
-    <style name="EditView">
+    <style name="EditText">
         <item name="android:paddingLeft">10sp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/gray_02</item>
+        <item name="backgroundTint">@color/blue_800</item>
+    </style>
+
+    <style name="EditText_Password">
         <item name="android:textSize">16sp</item>
         <item name="android:textColor">@color/gray_02</item>
         <item name="backgroundTint">@color/blue_800</item>

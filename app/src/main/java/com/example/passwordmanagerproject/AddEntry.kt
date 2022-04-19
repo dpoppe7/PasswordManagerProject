@@ -10,5 +10,4 @@ class AddEntry : AppCompatActivity() {
         setContentView(R.layout.add_entry_activity)
     }
 
-
 }

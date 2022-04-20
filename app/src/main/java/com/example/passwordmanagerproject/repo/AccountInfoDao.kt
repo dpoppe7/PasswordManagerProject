@@ -2,25 +2,28 @@ package com.example.passwordmanagerproject.repo
 
 import androidx.lifecycle.LiveData
 import androidx.room.*
-import com.example.passwordmanagerproject.model.Account
+import com.example.passwordmanagerproject.model.AccountInfo
 import javax.security.auth.Subject
 
 @Dao
 interface AccountInfoDao {
 
-    @Query("SELECT * FROM Account WHERE id = :id")
-    fun getAccount(id: Long): LiveData<Account?>
+    @Query("SELECT * FROM AccountInfo WHERE id = :id")
+    fun getAccountInfo(id: Long): LiveData<AccountInfo?>
 
-    @Query("SELECT * FROM Account ORDER BY account_name COLLATE NOCASE")
-    fun getAccounts(): LiveData<List<Account>>
+    //According to Database design this function is redundant as
+    //Current Relationship only allows for 1:1 relationship
+    /*@Query("SELECT * FROM AccountInfo WHERE id = :id ORDER BY id")
+    fun getAccountInfos(): LiveData<List<AccountInfo>>
+    */
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun addAccount(account: Account): Long
+    fun addAccountInfo(accountInfo: AccountInfo): Long
 
     @Update
-    fun updateAccount(account: Account)
+    fun updateAccountInfo(accountInfo: AccountInfo)
 
     @Delete
-    fun deleteAccount(account: Account)
+    fun deleteAccountInfo(accountInfo: AccountInfo)
 
 }

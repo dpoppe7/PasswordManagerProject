@@ -17,12 +17,12 @@ data class AccountInfo(
     @PrimaryKey(autoGenerate = true)
     var id: Long = 0,
 
-    var corAcct: String,
 
     @NonNull
     var acctUserID: String = "",
     var acctUserPassword: String = "",
     var isPwned: Boolean = false,
+    var corAcct: String = ""
 
 
 )

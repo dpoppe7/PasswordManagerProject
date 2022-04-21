@@ -12,4 +12,6 @@ class AccountViewModel(application: Application) {
     fun getAccounts(): LiveData<List<Account>> = accountRepo.getAccounts()
 
     fun addAccount(account: Account) = accountRepo.addAccount(account)
+
+    fun deleteAccount(account: Account) = accountRepo.deleteAccount(account)
 }

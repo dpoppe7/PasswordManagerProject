@@ -58,7 +58,7 @@ class AccountRepository private constructor(context: Context) {
                 acctUserID = "Hello",
                 acctUserPassword = "password123",
                 isPwned = false,
-                acctIDNum = 0
+                acctIDNum = accountID
             )
         )
     }

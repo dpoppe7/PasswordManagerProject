@@ -7,7 +7,7 @@ import com.example.passwordmanagerproject.model.Account
 @Dao
 interface AccountDao {
     @Query("SELECT * FROM Account WHERE id = :id")
-fun getAccount(id: Long): LiveData<Account?>
+    fun getAccount(id: Long): LiveData<Account?>
 
     @Query("SELECT * FROM Account ORDER BY account_name COLLATE NOCASE")
     fun getAccounts(): LiveData<List<Account>>

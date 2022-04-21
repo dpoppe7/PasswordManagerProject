@@ -9,8 +9,8 @@ import androidx.room.PrimaryKey
 
 
 @Entity(foreignKeys = arrayOf(ForeignKey(entity = Account::class,
-        parentColumns=  ["account_name"],
-        childColumns = ["corAcct"],
+        parentColumns=  ["id"],
+        childColumns = ["account_number"],
         onDelete = CASCADE)
 ))
 data class AccountInfo(
@@ -22,7 +22,11 @@ data class AccountInfo(
     var acctUserID: String = "",
     var acctUserPassword: String = "",
     var isPwned: Boolean = false,
-    var corAcct: String = ""
+
+
+    @NonNull
+    @ColumnInfo(name="account_number")
+    var acctIDNum: Long
 
 
 )

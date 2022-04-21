@@ -1,6 +1,7 @@
 package com.example.passwordmanagerproject.repo
 
 import android.content.Context
+import androidx.lifecycle.LiveData
 import androidx.room.Room
 import com.example.passwordmanagerproject.model.Account
 import com.example.passwordmanagerproject.model.AccountInfo
@@ -30,6 +31,36 @@ class AccountRepository private constructor(context: Context) {
     private val accountDao = database.accountDao()
     private val accountInfoDao = database.accountInfoDao()
 
+    init {
+        if (accountDao.getAccounts().value?.isEmpty()!!) {
+            addTestData()
+        }
+    }
 
+    fun getAccounts(): LiveData<List<Account>> = accountDao.getAccounts()
+
+    fun addAccount(account: Account) {
+        account.id = accountDao.addAccount(account)
+    }
+
+    fun deleteAccount(account: Account) = accountDao.deleteAccount(account)
+
+    fun getAccountInfo(accountID: Long): LiveData<AccountInfo?> = accountInfoDao.getAccountInfo(accountID)
+
+    fun updateAccountInfo(accountInfo: AccountInfo) = accountInfoDao.updateAccountInfo(accountInfo)
+
+    fun deleteAccountInfo(accountInfo: AccountInfo) = accountInfoDao.deleteAccountInfo(accountInfo)
+
+    private fun addTestData() {
+        var accountID = accountDao.addAccount(Account(acctName = "Test"))
+        accountInfoDao.addAccountInfo(
+            AccountInfo(
+                acctUserID = "Hello",
+                acctUserPassword = "password123",
+                isPwned = false,
+                corAcct = "Test"
+            )
+        )
+    }
 
 }

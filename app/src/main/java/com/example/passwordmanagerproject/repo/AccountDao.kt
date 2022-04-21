@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.room.*
 import com.example.passwordmanagerproject.model.Account
 
+@Dao
 interface AccountDao {
     @Query("SELECT * FROM Account WHERE id = :id")
 fun getAccount(id: Long): LiveData<Account?>

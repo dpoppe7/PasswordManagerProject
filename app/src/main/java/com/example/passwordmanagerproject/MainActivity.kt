@@ -5,14 +5,38 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import com.example.passwordmanagerproject.model.Account
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
 
 class MainActivity : AppCompatActivity() {
     private lateinit var optionsMenu: Menu
+    private lateinit var entryRecyclerView: RecyclerView
+    private var entryAdapter = Adapter(mutableListOf())
+    //Replace by Entry ViewModel
+    //private lateinit var entriesListViewModel: SubjectListViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+
+        entryRecyclerView = findViewById(R.id.entry_recycler_view)
+        entryRecyclerView.layoutManager = LinearLayoutManager(applicationContext)
+
+        // Show the entries
+        //updateActivity(entriesListViewModel.getSubjects())
     }
+
+   /* private fun updateActivity(entriesList: List<Account>) {
+        entryAdapter = Adapter(entriesList as MutableList<Account>)
+        entryRecyclerView.adapter = entryAdapter
+    }*/
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.main_appbar_menu, menu)
@@ -38,6 +62,53 @@ class MainActivity : AppCompatActivity() {
                 true
             }
             else -> super.onOptionsItemSelected(item)
+        }
+    }
+
+    private inner class EntryHolder(inflater: LayoutInflater, parent: ViewGroup?) :
+        RecyclerView.ViewHolder(inflater.inflate(R.layout.recycler_view_items, parent, false)) {
+
+        private var account: Account? = null
+        private val accountTextView: TextView
+
+        init {
+            itemView.setOnClickListener{this}
+            accountTextView = itemView.findViewById(R.id.entry_text_view)
+        }
+
+        fun bind(account: Account, position: Int) {
+            this.account = account
+            accountTextView.text = account.acctName
+
+            // Make the background color dependent on the length of the subject string
+
+        }
+
+        fun onClick(view: View) {
+            // Start QuestionActivity with the selected subject
+            val intent = Intent(this@MainActivity, AddEntry::class.java)
+           /* intent.putExtra(QuestionActivity.EXTRA_SUBJECT_ID, subject!!.id)
+            intent.putExtra(QuestionActivity.EXTRA_SUBJECT_TEXT, subject!!.text)*/
+            startActivity(intent)
+        }
+
+    }
+
+
+    private inner class Adapter(private val entriesList: MutableList<Account>) :
+        RecyclerView.Adapter<EntryHolder>(){
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EntryHolder {
+            val layoutInflater = LayoutInflater.from(applicationContext)
+            return EntryHolder(layoutInflater, parent)
+        }
+
+        override fun onBindViewHolder(holder: EntryHolder, position: Int) {
+            holder.bind(entriesList[position], position)
+        }
+
+        override fun getItemCount(): Int {
+            return entriesList.size
         }
     }
 }

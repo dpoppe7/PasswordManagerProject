@@ -9,7 +9,7 @@
     card_view:cardUseCompatPadding="true">
 
     <TextView
-        android:id="@+id/subject_text_view"
+        android:id="@+id/entry_text_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         style="@style/CardLabel"

@@ -13,8 +13,6 @@
         app:key="default_changePIN"
         app:title="@string/pref_title_changePIN"/>
 
-    <EditTextPreference
-        app:key="default_about"
-        app:title="@string/pref_title_about"/>
+
 
 </PreferenceScreen>

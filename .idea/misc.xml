@@ -4,6 +4,14 @@
     <option name="filePathToZoomLevelMap">
       <map>
         <entry key="..\:/Users/danie/AndroidStudioProjects/passwordManagerProject/app/src/main/res/layout/activity_main.xml" value="0.22735507246376813" />
+        <entry key="..\:/Users/ejohn/PasswordManagerProject/app/src/main/res/drawable/info.xml" value="0.1" />
+        <entry key="..\:/Users/ejohn/PasswordManagerProject/app/src/main/res/layout/activity_about_app.xml" value="0.22" />
+        <entry key="..\:/Users/ejohn/PasswordManagerProject/app/src/main/res/layout/activity_main.xml" value="0.3333333333333333" />
+        <entry key="..\:/Users/ejohn/PasswordManagerProject/app/src/main/res/layout/add_entry_activity.xml" value="0.12760416666666666" />
+        <entry key="..\:/Users/ejohn/PasswordManagerProject/app/src/main/res/layout/recycler_view_items.xml" value="0.12760416666666666" />
+        <entry key="..\:/Users/ejohn/PasswordManagerProject/app/src/main/res/layout/settings_activity.xml" value="0.12760416666666666" />
+        <entry key="..\:/Users/ejohn/PasswordManagerProject/app/src/main/res/menu/main_appbar_menu.xml" value="0.19635416666666666" />
+        <entry key="..\:/Users/ejohn/PasswordManagerProject/app/src/main/res/xml/root_preferences.xml" value="0.1" />
         <entry key="app/src/main/res/drawable/add.xml" value="0.1395" />
         <entry key="app/src/main/res/drawable/settings.xml" value="0.1395" />
         <entry key="app/src/main/res/layout/activity_main.xml" value="0.3098958333333333" />

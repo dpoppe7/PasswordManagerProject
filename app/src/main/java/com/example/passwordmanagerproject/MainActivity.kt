@@ -95,9 +95,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         fun onClick(view: View) {
-            // Start QuestionActivity with the selected subject
-            val intent = Intent(this@MainActivity, AddEntry::class.java)
-           /* intent.putExtra(QuestionActivity.EXTRA_SUBJECT_ID, subject!!.id)
+
+            val intent = Intent(this@MainActivity, SelectedEntry::class.java)
+           /* Add account ID and account name
+           intent.putExtra(QuestionActivity.EXTRA_SUBJECT_ID, subject!!.id)
             intent.putExtra(QuestionActivity.EXTRA_SUBJECT_TEXT, subject!!.text)*/
             startActivity(intent)
         }

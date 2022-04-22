@@ -2,6 +2,7 @@
     <string name="app_name">Password Manager</string>
     <string name="settings">Settings</string>
     <string name="add">Add Entry</string>
+    <string name="selected_entry">Selected Entry</string>
 
     <!-- Settings Preferences -->
     <string name="pref_title_theme">Dark theme</string>

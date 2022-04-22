@@ -24,7 +24,12 @@
     <string name="about">About</string>
     <string name="app_info">Password Manager App created by Daniel Pipkin, Damaris Pope, and Ethan Davidson</string>
     <string name="app_purpose">The goal of this app is to give the user a way to store passwords in the format of an email + password. It\'s additional functionality is to use HaveIBeenPWNED to check if an email account has been compromised through a data leak</string>
+
+    <!-- Selected Entry -->
     <string name="edit">Edit</string>
     <string name="delete">Delete</string>
+    <string name="save_button">Save</string>
+
+
 
 </resources>

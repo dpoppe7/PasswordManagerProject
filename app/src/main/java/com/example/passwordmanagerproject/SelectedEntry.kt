@@ -30,8 +30,12 @@ class SelectedEntry :  AppCompatActivity() {
                 true
             }
             R.id.delete -> {
-               /* val intent = Intent(this, DeleteEntry::class.java)
+               // To do: Instead of opening a new activity, Update current activity.
+               //        Delete selected entry data and display "Entry Deleted. Undo"
+               // replace this:
+               /*val intent = Intent(this, DeleteEntry::class.java)
                 startActivity(intent)*/
+
                 true
             }
             else -> super.onOptionsItemSelected(item)

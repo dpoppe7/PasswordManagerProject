@@ -13,6 +13,11 @@
             android:name=".AboutAppActivity"
             android:exported="false" />
         <activity
+            android:name=".EditEntry"
+            android:exported="false"
+            android:label="@string/selected_entry"
+            android:parentActivityName=".MainActivity" />
+        <activity
             android:name=".SelectedEntry"
             android:exported="false"
             android:label="@string/selected_entry"

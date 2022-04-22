@@ -52,6 +52,7 @@ class AccountRepository private constructor(context: Context) {
     fun deleteAccountInfo(accountInfo: AccountInfo) = accountInfoDao.deleteAccountInfo(accountInfo)
 
     private fun addTestData() {
+        //left as var for testing purposes
         var accountID = accountDao.addAccount(Account(acctName = "Test"))
         accountInfoDao.addAccountInfo(
             AccountInfo(

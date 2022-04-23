@@ -29,7 +29,14 @@
     <string name="edit">Edit</string>
     <string name="delete">Delete</string>
     <string name="save_button">Save</string>
-
+    <string name="welcome">Welcome</string>
+    <string name="create_new_pin_text">Please create a new PIN to start using the app. PIN can be changed later.</string>
+    <string name="create_pin">Create PIN:</string>
+    <string name="pin_length_req">(PIN must be 5 digits long)</string>
+    <string name="PIN_example">12345</string>
+    <string name="confirm_pin">Confirm PIN:</string>
+    <string name="reminder_to_remember">If you forget your PIN you will be unable to access your data.</string>
+    <string name="enter_your_pin"><b>Enter your PIN</b></string>
 
 
 </resources>

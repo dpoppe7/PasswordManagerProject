@@ -5,6 +5,9 @@
       <map>
         <entry key="..\:/Users/danie/AndroidStudioProjects/passwordManagerProject/app/src/main/res/layout/activity_main.xml" value="0.22735507246376813" />
         <entry key="..\:/Users/ejohn/PasswordManagerProject/app/src/main/res/drawable/info.xml" value="0.1" />
+        <entry key="..\:/Users/ejohn/PasswordManagerProject/app/src/main/res/drawable/lock_icon.xml" value="0.1" />
+        <entry key="..\:/Users/ejohn/PasswordManagerProject/app/src/main/res/layout/create_pin_activity.xml" value="0.1" />
+        <entry key="..\:/Users/ejohn/PasswordManagerProject/app/src/main/res/layout/login_activity.xml" value="0.3333333333333333" />
         <entry key="app/src/main/res/drawable/add.xml" value="0.1395" />
         <entry key="app/src/main/res/drawable/settings.xml" value="0.1395" />
         <entry key="app/src/main/res/layout/activity_about_app.xml" value="0.2864583333333333" />

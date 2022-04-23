@@ -13,6 +13,7 @@
     <color name="gray_03">#AFA9A9</color>
     <color name="gray_02">#8E8A8A</color>
     <color name="gray_01">#2F2A2A</color>
+    <color name="light_blue">#6A82BF</color>
 
     <array name="subjectColors">
         <item>#1A237E</item>

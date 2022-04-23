@@ -32,7 +32,7 @@ class AccountRepository private constructor(context: Context) {
     private val accountInfoDao = database.accountInfoDao()
 
     init {
-        if (accountDao.getAccounts().value?.isEmpty()!!) {
+        if (accountDao.getAccounts().value?.isEmpty() == null) {
             addTestData()
         }
     }

@@ -13,13 +13,18 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.ViewModelProvider
+import com.example.passwordmanagerproject.viewmodel.AccountViewModel
 
 class MainActivity : AppCompatActivity() {
     private lateinit var optionsMenu: Menu
     private lateinit var entryRecyclerView: RecyclerView
     private var entryAdapter = Adapter(mutableListOf())
     //Replace by Entry ViewModel
-    //private lateinit var entriesListViewModel: SubjectListViewModel
+    private val accountsViewModel: AccountViewModel by lazy {
+        ViewModelProvider(this).get(AccountViewModel::class.java)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,13 +35,18 @@ class MainActivity : AppCompatActivity() {
         entryRecyclerView.layoutManager = LinearLayoutManager(applicationContext)
 
         // Show the entries
-        //updateActivity(entriesListViewModel.getSubjects())
-    }
+        accountsViewModel.accountListLiveData.observe(
+            this, {accountList ->
+                updateActivity(accountList)
+            }
+        )
 
-   /* private fun updateActivity(entriesList: List<Account>) {
+       //updateActivity(accountsViewModel.getAccounts())
+    }
+    private fun updateActivity(entriesList: List<Account>) {
         entryAdapter = Adapter(entriesList as MutableList<Account>)
         entryRecyclerView.adapter = entryAdapter
-    }*/
+    }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.main_appbar_menu, menu)
@@ -72,7 +82,7 @@ class MainActivity : AppCompatActivity() {
         private val accountTextView: TextView
 
         init {
-            itemView.setOnClickListener{this}
+            itemView.setOnClickListener { this }
             accountTextView = itemView.findViewById(R.id.entry_text_view)
         }
 
@@ -85,9 +95,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         fun onClick(view: View) {
-            // Start QuestionActivity with the selected subject
-            val intent = Intent(this@MainActivity, AddEntry::class.java)
-           /* intent.putExtra(QuestionActivity.EXTRA_SUBJECT_ID, subject!!.id)
+
+            val intent = Intent(this@MainActivity, SelectedEntry::class.java)
+           /* Add account ID and account name
+           intent.putExtra(QuestionActivity.EXTRA_SUBJECT_ID, subject!!.id)
             intent.putExtra(QuestionActivity.EXTRA_SUBJECT_TEXT, subject!!.text)*/
             startActivity(intent)
         }

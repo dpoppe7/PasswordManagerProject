@@ -11,6 +11,7 @@
         android:theme="@style/Theme.PasswordManagerProject">
         <activity
             android:name=".AboutAppActivity"
+            android:parentActivityName=".MainActivity"
             android:exported="false" />
         <activity
             android:name=".EditEntry"

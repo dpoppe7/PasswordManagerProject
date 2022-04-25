@@ -1,6 +1,7 @@
 package com.example.passwordmanagerproject
 
 import android.content.Intent
+import android.graphics.Color
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.Menu
@@ -92,8 +93,8 @@ class MainActivity : AppCompatActivity() {
             this.account = account
             accountTextView.text = account.acctName
 
-            // Make the background color dependent on the length of the subject string
-
+            // Background color
+            accountTextView.setBackgroundColor(Color.DKGRAY)
         }
 
         override fun onClick(view: View) {

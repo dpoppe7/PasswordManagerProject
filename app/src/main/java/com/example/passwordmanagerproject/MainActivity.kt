@@ -1,11 +1,13 @@
 package com.example.passwordmanagerproject
 
 import android.content.Intent
+import android.graphics.Color
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import com.example.passwordmanagerproject.model.Account
+import com.example.passwordmanagerproject.model.AccountInfo
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -21,7 +23,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var optionsMenu: Menu
     private lateinit var entryRecyclerView: RecyclerView
     private var entryAdapter = Adapter(mutableListOf())
-    //Replace by Entry ViewModel
     private val accountsViewModel: AccountViewModel by lazy {
         ViewModelProvider(this).get(AccountViewModel::class.java)
     }
@@ -33,6 +34,7 @@ class MainActivity : AppCompatActivity() {
 
         entryRecyclerView = findViewById(R.id.entry_recycler_view)
         entryRecyclerView.layoutManager = LinearLayoutManager(applicationContext)
+
 
         // Show the entries
         accountsViewModel.accountListLiveData.observe(
@@ -76,13 +78,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     private inner class EntryHolder(inflater: LayoutInflater, parent: ViewGroup?) :
-        RecyclerView.ViewHolder(inflater.inflate(R.layout.recycler_view_items, parent, false)) {
+        RecyclerView.ViewHolder(inflater.inflate(R.layout.recycler_view_items, parent, false)),
+        View.OnClickListener {
 
         private var account: Account? = null
         private val accountTextView: TextView
 
         init {
-            itemView.setOnClickListener { this }
+            itemView.setOnClickListener(this)
             accountTextView = itemView.findViewById(R.id.entry_text_view)
         }
 
@@ -90,16 +93,15 @@ class MainActivity : AppCompatActivity() {
             this.account = account
             accountTextView.text = account.acctName
 
-            // Make the background color dependent on the length of the subject string
-
+            // Background color
+            accountTextView.setBackgroundColor(Color.DKGRAY)
         }
 
-        fun onClick(view: View) {
-
+        override fun onClick(view: View) {
             val intent = Intent(this@MainActivity, SelectedEntry::class.java)
-           /* Add account ID and account name
-           intent.putExtra(QuestionActivity.EXTRA_SUBJECT_ID, subject!!.id)
-            intent.putExtra(QuestionActivity.EXTRA_SUBJECT_TEXT, subject!!.text)*/
+            intent.putExtra(SelectedEntry.EXTRA_ACCOUNT_ID, account!!.id)
+            intent.putExtra(SelectedEntry.EXTRA_ACCOUNT_NAME, account!!.acctName)
+
             startActivity(intent)
         }
 

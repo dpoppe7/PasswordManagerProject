@@ -19,6 +19,15 @@ class LoginActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
+        val createButton = findViewById<Button>(R.id.create_activity_button)
+        createButton.setOnClickListener {
+            val intent = Intent(this, CreatePINActivity::class.java)
+            startActivity(intent)
+        }
+    }
+
+    private fun validatePIN() {
+
     }
 
 }

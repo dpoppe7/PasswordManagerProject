@@ -11,11 +11,12 @@ import android.widget.Button
 
 class CreatePINActivity : AppCompatActivity() {
 
-    private val prevStart = "no"
+    private val prevStart = "neverOpened"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.create_pin_activity)
+
 
 
         //need to modify this so that it appears only when the app is first opened
@@ -29,18 +30,9 @@ class CreatePINActivity : AppCompatActivity() {
 
     }
 
-    override fun onResume() {
-        super.onResume()
-        val sharedPreferences = getSharedPreferences("myPrefs", Context.MODE_PRIVATE)
-        if(sharedPreferences.getBoolean(prevStart, false)) {
-            val editor = sharedPreferences.edit()
-            editor.putString(prevStart, "yes")
-            editor.putBoolean(prevStart, true)
-            editor.apply()
-        }
-        else {
-            moveToLogin()
-        }
+    override fun onStart() {
+        super.onStart()
+
     }
 
     private fun moveToLogin() {

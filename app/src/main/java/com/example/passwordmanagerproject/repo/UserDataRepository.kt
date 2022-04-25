@@ -1,0 +1,68 @@
+package com.example.passwordmanagerproject.repo
+
+import android.content.Context
+import androidx.lifecycle.LiveData
+import androidx.room.Room
+import com.example.passwordmanagerproject.model.UserData
+
+
+class UserDataRepository private constructor(context: Context) {
+
+    companion object {
+        private var instance: UserDataRepository? = null
+
+        fun getInstance(context: Context): UserDataRepository {
+            if (instance == null) {
+                instance = UserDataRepository(context)
+        }
+        return instance!!
+        }
+    }
+
+    private val database: UserDataDatabase = Room.databaseBuilder(
+        context.applicationContext,
+        UserDataDatabase::class.java,
+        "new_account.db"
+    )
+        .allowMainThreadQueries()
+        .build()
+
+    private val userDataDao = database.userDataDao()
+
+
+    init {
+        if (userDataDao.getUserDataList().isEmpty()) {
+            addTestData()
+        }
+
+    }
+
+     fun getUserDataList(): LiveData<List<UserData>> = userDataDao.getLiveUserDataList()
+
+
+    fun addUserData(userData: UserData) {
+        userData.id = userDataDao.addUserData(userData)
+    }
+
+    fun deleteUserData(userData: UserData) = userDataDao.deleteUserData(userData)
+
+    fun blowItUp() = userDataDao.blowItUp()
+
+    fun getUserData(userDataID: Long): LiveData<UserData?> = userDataDao.getUserData(userDataID)
+
+    fun updateUserData(userData: UserData) = userDataDao.updateUserData(userData)
+
+
+
+    private fun addTestData() {
+
+        userDataDao.addUserData(UserData(
+            acctName = "Test",
+            acctID = "Hello",
+            acctPassword = "password123",
+            isPwned = false
+            )
+        )
+    }
+
+}

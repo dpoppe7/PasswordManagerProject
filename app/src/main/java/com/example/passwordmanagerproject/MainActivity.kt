@@ -17,15 +17,18 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModelProvider
-import com.example.passwordmanagerproject.viewmodel.AccountViewModel
+import com.example.passwordmanagerproject.model.UserData
+
+import com.example.passwordmanagerproject.viewmodel.UserDataViewModel
 
 class MainActivity : AppCompatActivity() {
     private lateinit var optionsMenu: Menu
     private lateinit var entryRecyclerView: RecyclerView
     private var entryAdapter = Adapter(mutableListOf())
-    private val accountsViewModel: AccountViewModel by lazy {
-        ViewModelProvider(this).get(AccountViewModel::class.java)
+    private val userDataViewModel: UserDataViewModel by lazy {
+        ViewModelProvider(this).get(UserDataViewModel::class.java)
     }
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,16 +40,16 @@ class MainActivity : AppCompatActivity() {
 
 
         // Show the entries
-        accountsViewModel.accountListLiveData.observe(
-            this, {accountList ->
-                updateActivity(accountList)
+        userDataViewModel.userDataListLiveData.observe(
+            this, {userDataList ->
+                updateActivity(userDataList)
             }
         )
 
-       //updateActivity(accountsViewModel.getAccounts())
+
     }
-    private fun updateActivity(entriesList: List<Account>) {
-        entryAdapter = Adapter(entriesList as MutableList<Account>)
+    private fun updateActivity(entriesList: List<UserData>) {
+        entryAdapter = Adapter(entriesList as MutableList<UserData>)
         entryRecyclerView.adapter = entryAdapter
     }
 
@@ -73,6 +76,11 @@ class MainActivity : AppCompatActivity() {
                 startActivity(intent)
                 true
             }
+            R.id.blow_it_up ->
+            {
+                userDataViewModel.blowItUp()
+                true
+            }
             else -> super.onOptionsItemSelected(item)
         }
     }
@@ -81,26 +89,26 @@ class MainActivity : AppCompatActivity() {
         RecyclerView.ViewHolder(inflater.inflate(R.layout.recycler_view_items, parent, false)),
         View.OnClickListener {
 
-        private var account: Account? = null
-        private val accountTextView: TextView
+        private var userData: UserData? = null
+        private val userDataTextView: TextView
 
         init {
             itemView.setOnClickListener(this)
-            accountTextView = itemView.findViewById(R.id.entry_text_view)
+            userDataTextView = itemView.findViewById(R.id.entry_text_view)
         }
 
-        fun bind(account: Account, position: Int) {
-            this.account = account
-            accountTextView.text = account.acctName
+        fun bind(userData: UserData, position: Int) {
+            this.userData = userData
+            userDataTextView.text = userData.acctName
 
             // Background color
-            accountTextView.setBackgroundColor(Color.DKGRAY)
+            userDataTextView.setBackgroundColor(Color.DKGRAY)
         }
 
         override fun onClick(view: View) {
             val intent = Intent(this@MainActivity, SelectedEntry::class.java)
-            intent.putExtra(SelectedEntry.EXTRA_ACCOUNT_ID, account!!.id)
-            intent.putExtra(SelectedEntry.EXTRA_ACCOUNT_NAME, account!!.acctName)
+            intent.putExtra(SelectedEntry.EXTRA_ACCOUNT_ID, userData!!.id)
+            intent.putExtra(SelectedEntry.EXTRA_ACCOUNT_NAME, userData!!.acctName)
 
             startActivity(intent)
         }
@@ -108,7 +116,7 @@ class MainActivity : AppCompatActivity() {
     }
 
 
-    private inner class Adapter(private val entriesList: MutableList<Account>) :
+    private inner class Adapter(private val entriesList: MutableList<UserData>) :
         RecyclerView.Adapter<EntryHolder>(){
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EntryHolder {

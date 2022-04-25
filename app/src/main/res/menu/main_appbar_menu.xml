@@ -16,5 +16,9 @@
         android:icon="@drawable/info"
         android:title="@string/about"
         app:showAsAction="ifRoom"/>
+    <item android:id="@+id/blow_it_up"
+        android:icon="@drawable/nuke"
+        android:title="Kaboom"
+        app:showAsAction="ifRoom"/>
 
 </menu>

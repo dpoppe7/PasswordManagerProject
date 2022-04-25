@@ -5,15 +5,22 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
 import androidx.preference.PreferenceFragmentCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.passwordmanagerproject.model.Account
 import com.example.passwordmanagerproject.model.AccountInfo
+import com.example.passwordmanagerproject.model.UserData
+import com.example.passwordmanagerproject.viewmodel.UserDataViewModel
 
 class SelectedEntry : AppCompatActivity() {
     private lateinit var optionsMenu: Menu
     private lateinit var account: Account
     private lateinit var accountInfo: AccountInfo
+    private lateinit var userData: UserData
+   private val userDataViewModel: UserDataViewModel by lazy {
+        ViewModelProvider(this).get(UserDataViewModel::class.java)
+    }
 
     companion object {
         const val EXTRA_ACCOUNT_ID = "com.example.passwordmanagerproject.account_id"
@@ -30,8 +37,8 @@ class SelectedEntry : AppCompatActivity() {
         setContentView(R.layout.selected_entry)
 
         //Provides the account name
-        val account_ID = intent.getLongExtra(EXTRA_ACCOUNT_ID, 0)
-        val account_name = intent.getStringExtra(EXTRA_ACCOUNT_NAME)
+        val accountUID = intent.getLongExtra(EXTRA_ACCOUNT_ID, 0)
+        //val account_name = intent.getStringExtra(EXTRA_ACCOUNT_NAME)
 
         /*val accountInfo_ID = intent.getLongExtra(EXTRA_ACCOUNT_INFO_ID, 0)
         val accountInfo_acctUserID = intent.getStringExtra(EXTRA_ACCOUNT_INFO_USERID)
@@ -39,15 +46,18 @@ class SelectedEntry : AppCompatActivity() {
         val accountInfo_IsPwned = intent.getBooleanExtra(EXTRA_ACCOUNT_INFO_ISPWNED, false)
         val accountInfo_acctIDNum = intent.getLongExtra(EXTRA_ACCOUNT_INFO_IDNUM, 0)*/
 
-        account = Account(account_ID, account_name!!)
-
+        val tempUserData = userDataViewModel.getUserDataLiveData(accountUID).value
+        if (tempUserData != null) {
+            userData = tempUserData
+            setTitle(userData.acctName)
+        }
        /* accountInfo = AccountInfo(  accountInfo_ID,
                                     accountInfo_acctUserID!!,
                                     accountInfo_acctUserPassword!!,
                                     accountInfo_IsPwned,
                                     accountInfo_acctIDNum  )*/
 
-        setTitle(account.acctName)
+
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {

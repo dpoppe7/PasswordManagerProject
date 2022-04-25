@@ -37,6 +37,8 @@
     <string name="confirm_pin">Confirm PIN:</string>
     <string name="reminder_to_remember">If you forget your PIN you will be unable to access your data.</string>
     <string name="enter_your_pin"><b>Enter your PIN</b></string>
+    <string name="create_pin_button">Create PIN</string>
+    <string name="open">Open</string>
 
 
 </resources>

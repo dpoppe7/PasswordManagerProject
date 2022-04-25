@@ -70,6 +70,17 @@
         android:layout_height="wrap_content"
         android:text="@string/reminder_to_remember"
         android:textSize="12sp"
+        android:paddingBottom="150dp"
+        />
+
+    <Button
+        android:id="@+id/create_pin_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="@string/create_pin_button"
+        android:textSize="24sp"
+        android:onClick="onCreatePINClick"
         />
 
 </LinearLayout>

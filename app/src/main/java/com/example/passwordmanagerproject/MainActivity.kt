@@ -40,11 +40,7 @@ class MainActivity : AppCompatActivity() {
 
 
         // Show the entries
-        userDataViewModel.userDataListLiveData.observe(
-            this, {userDataList ->
-                updateActivity(userDataList)
-            }
-        )
+        updateActivity(userDataViewModel.userDataList)
 
 
     }

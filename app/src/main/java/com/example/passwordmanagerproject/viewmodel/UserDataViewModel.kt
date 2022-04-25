@@ -10,9 +10,9 @@ class UserDataViewModel(application: Application): AndroidViewModel(application)
 
         private val userDataRepo = UserDataRepository.getInstance(application.applicationContext)
 
-        val userDataListLiveData: LiveData<List<UserData>> = userDataRepo.getUserDataList()
+        val userDataList: List<UserData> = userDataRepo.getUserDataList()
 
-        fun getUserDataLiveData(userID: Long): LiveData<UserData?> = userDataRepo.getUserData(userID)
+        fun getUserData(userID: Long): UserData? = userDataRepo.getUserData(userID)
 
         fun addUserData(userData: UserData) = userDataRepo.addUserData(userData)
 

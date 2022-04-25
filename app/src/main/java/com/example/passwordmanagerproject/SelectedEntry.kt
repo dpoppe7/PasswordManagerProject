@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.preference.PreferenceFragmentCompat
@@ -12,9 +13,17 @@ import com.example.passwordmanagerproject.model.Account
 import com.example.passwordmanagerproject.model.AccountInfo
 import com.example.passwordmanagerproject.model.UserData
 import com.example.passwordmanagerproject.viewmodel.UserDataViewModel
+import java.net.PasswordAuthentication
 
 class SelectedEntry : AppCompatActivity() {
     private lateinit var optionsMenu: Menu
+    private lateinit var accountTextView: TextView
+    private lateinit var usernameTextView: TextView
+    private lateinit var passwordTextView: TextView
+
+
+
+
     private lateinit var account: Account
     private lateinit var accountInfo: AccountInfo
     private lateinit var userData: UserData
@@ -36,20 +45,23 @@ class SelectedEntry : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.selected_entry)
 
+        accountTextView = findViewById(R.id.account_input_textview)
+        usernameTextView = findViewById(R.id.username_input_textview)
+        passwordTextView = findViewById(R.id.password_input_textview)
+
+
         //Provides the account name
         val accountUID = intent.getLongExtra(EXTRA_ACCOUNT_ID, 0)
-        //val account_name = intent.getStringExtra(EXTRA_ACCOUNT_NAME)
 
-        /*val accountInfo_ID = intent.getLongExtra(EXTRA_ACCOUNT_INFO_ID, 0)
-        val accountInfo_acctUserID = intent.getStringExtra(EXTRA_ACCOUNT_INFO_USERID)
-        val accountInfo_acctUserPassword = intent.getStringExtra(EXTRA_ACCOUNT_INFO_USERPASSWORD)
-        val accountInfo_IsPwned = intent.getBooleanExtra(EXTRA_ACCOUNT_INFO_ISPWNED, false)
-        val accountInfo_acctIDNum = intent.getLongExtra(EXTRA_ACCOUNT_INFO_IDNUM, 0)*/
 
-        val tempUserData = userDataViewModel.getUserDataLiveData(accountUID).value
+
+        val tempUserData = userDataViewModel.getUserData(accountUID)
         if (tempUserData != null) {
             userData = tempUserData
             setTitle(userData.acctName)
+            accountTextView.text = userData.acctName
+            usernameTextView.text = userData.acctID
+            passwordTextView.text = userData.acctPassword
         }
        /* accountInfo = AccountInfo(  accountInfo_ID,
                                     accountInfo_acctUserID!!,

@@ -39,6 +39,9 @@
     <string name="enter_your_pin"><b>Enter your PIN</b></string>
     <string name="create_pin_button">Create PIN</string>
     <string name="open">Open</string>
+    <string name="login">Login</string>
+    <string name="create_pin_mani">Create PIN</string>
+    <string name="don_t_have_a_pin">Don\'t have a PIN? Click here to create one!</string>
 
 
 </resources>

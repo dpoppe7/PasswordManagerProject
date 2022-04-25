@@ -46,4 +46,20 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:text="@string/open" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:paddingTop="64dp"
+        android:text="@string/don_t_have_a_pin"
+        android:textSize="18sp"/>
+
+    <Button
+        android:id="@+id/create_activity_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="@string/create_pin_button" />
+
 </LinearLayout>

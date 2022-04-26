@@ -1,43 +1,82 @@
 package com.example.passwordmanagerproject
 
-import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.os.PersistableBundle
-import android.view.View
+import android.text.Editable
+import android.text.TextWatcher
+
 import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
+import com.google.android.material.snackbar.Snackbar
 
 class CreatePINActivity : AppCompatActivity() {
 
-    private val prevStart = "neverOpened"
+    lateinit var pin1 : EditText
+    lateinit var pin2 : EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.create_pin_activity)
 
+        pin1 = findViewById(R.id.create_pin_edit_text)
+        pin2 = findViewById(R.id.pin_confirmation_edit_text)
 
 
-        //need to modify this so that it appears only when the app is first opened
 
         val button = findViewById<Button>(R.id.create_pin_button)
         button.setOnClickListener{
 
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
+            checkPIN()
+
+//            val intent = Intent(this, LoginActivity::class.java)
+//            startActivity(intent)
         }
 
     }
 
-    override fun onStart() {
-        super.onStart()
+    private val textWatcher = object : TextWatcher {
+        override fun afterTextChanged(p0: Editable?) {
+        }
+
+        override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+        }
+
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+            pin1.toString()
+        }
 
     }
 
-    private fun moveToLogin() {
-        val intent =Intent(this, LoginActivity::class.java)
-        startActivity(intent)
+
+    //check to see if PIN is 5 num long and that the second editText matches the first
+    private fun checkPIN(){
+        val pin1 = findViewById<EditText>(R.id.create_pin_edit_text)
+        val pin2 = findViewById<EditText>(R.id.pin_confirmation_edit_text)
+        val pinLength = pin1.toString().length
+        val dialog = WarningDialogFrag()
+
+
+//        first check if 5 numbers long then check if ->
+//            cross check the edit texts to see if they are the same else ->
+        if (pinLength != 5){
+
+            dialog.show(supportFragmentManager, "warning_frag")
+
+        }
+        else {
+            if (pin1.toString() != pin2.toString()) {
+                dialog.show(supportFragmentManager, "warning_frag")
+
+            }
+            else {
+                val intent = Intent(this, LoginActivity::class.java)
+                startActivity(intent)
+            }
+        }
+
+//              save PIN for later login
     }
 
 }

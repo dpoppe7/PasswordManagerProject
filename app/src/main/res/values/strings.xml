@@ -42,6 +42,12 @@
     <string name="login">Login</string>
     <string name="create_pin_mani">Create PIN</string>
     <string name="don_t_have_a_pin">Don\'t have a PIN? Click here to create one!</string>
+    <string name="invalid_pin">Invalid PIN</string>
+    <string name="ok">OK</string>
+    <string name="short_pin">PIN too short</string>
+    <string name="no_match">PIN does not match</string>
+    <string name="warning">Invalid PIN</string>
+    <string name="warning_frag">Warning</string>
 
     <!-- HIBP API KEY -->
     <string name="API_KEY">7a1756d3fa99428889c6fce797baedda</string>

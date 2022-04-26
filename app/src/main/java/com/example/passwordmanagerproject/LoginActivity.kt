@@ -1,5 +1,6 @@
 package com.example.passwordmanagerproject
 
+import com.google.android.material.snackbar.Snackbar
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -26,8 +27,16 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private fun validatePIN() {
-
-    }
+//    private fun validatePIN() {
+//
+//          if pinInput != stored pin then display snackbar
+//          else PIN is valid and app should open
+//
+//        val snackbar = Snackbar.make (
+//            findViewById(R.id.coordinator_layout), R.string.invalid_pin, Snackbar.LENGTH_LONG)
+//        snackbar.setAction(R.string.ok) {
+//
+//        }
+//    }
 
 }

@@ -18,13 +18,12 @@
         android:padding="27dp"
         android:gravity="center_vertical|start" />
 
-  <!--  <TextView
+    <TextView
         android:id="@+id/entry_ispwned_text_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        style="@style/CardLabel"
-        android:padding="10dp"
-        android:layout_gravity="left"
-        android:gravity="right" />
--->
+        android:textColor="@color/red"
+        android:textSize="20sp"
+        android:padding="27dp"
+        android:gravity="center_vertical|end"/>
 </androidx.cardview.widget.CardView>

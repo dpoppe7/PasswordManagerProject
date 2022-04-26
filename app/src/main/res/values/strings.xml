@@ -49,6 +49,10 @@
     <string name="warning">Invalid PIN</string>
     <string name="warning_frag">Warning</string>
 
+    <!-- Main Activity -->
+    <string name="no_entries">No entries yet.\nTo add new Entry press \'+\' button.</string>
+    <string name="breach_found">Breach Found</string>
+
     <!-- HIBP API KEY -->
     <string name="API_KEY">7a1756d3fa99428889c6fce797baedda</string>
 

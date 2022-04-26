@@ -63,6 +63,14 @@ class UserDataRepository private constructor(context: Context) {
             isPwned = false
             )
         )
+
+        userDataDao.addUserData(UserData(
+            acctName = "Test2",
+            acctID = "Hello",
+            acctPassword = "password123",
+            isPwned = true
+            )
+        )
     }
 
 }

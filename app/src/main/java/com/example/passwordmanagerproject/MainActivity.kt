@@ -23,6 +23,8 @@ import com.example.passwordmanagerproject.viewmodel.UserDataViewModel
 
 class MainActivity : AppCompatActivity() {
     private lateinit var optionsMenu: Menu
+    private lateinit var showEntriesLayout: ViewGroup
+    private lateinit var noEntriesLayout: ViewGroup
     private lateinit var entryRecyclerView: RecyclerView
     private var entryAdapter = Adapter(mutableListOf())
     private val userDataViewModel: UserDataViewModel by lazy {
@@ -34,6 +36,8 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        showEntriesLayout = findViewById(R.id.show_entries_layout)
+        noEntriesLayout = findViewById(R.id.no_entries_layout)
 
         entryRecyclerView = findViewById(R.id.entry_recycler_view)
         entryRecyclerView.layoutManager = LinearLayoutManager(applicationContext)
@@ -45,8 +49,16 @@ class MainActivity : AppCompatActivity() {
 
     }
     private fun updateActivity(entriesList: List<UserData>) {
-        entryAdapter = Adapter(entriesList as MutableList<UserData>)
-        entryRecyclerView.adapter = entryAdapter
+        if (entriesList.isEmpty()){
+            showEntriesLayout.visibility = View.GONE
+            noEntriesLayout.visibility = View.VISIBLE
+        }
+        else {
+            showEntriesLayout.visibility = View.VISIBLE
+            noEntriesLayout.visibility = View.GONE
+            entryAdapter = Adapter(entriesList as MutableList<UserData>)
+            entryRecyclerView.adapter = entryAdapter
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
@@ -87,15 +99,21 @@ class MainActivity : AppCompatActivity() {
 
         private var userData: UserData? = null
         private val userDataTextView: TextView
+        private val isPwnedTextView: TextView
 
         init {
             itemView.setOnClickListener(this)
             userDataTextView = itemView.findViewById(R.id.entry_text_view)
+            isPwnedTextView = itemView.findViewById(R.id.entry_ispwned_text_view)
         }
 
         fun bind(userData: UserData, position: Int) {
             this.userData = userData
             userDataTextView.text = userData.acctName
+
+            if(userData.isPwned){
+                isPwnedTextView.text = getString(R.string.breach_found)
+            }
 
             // Background color
             userDataTextView.setBackgroundColor(Color.DKGRAY)

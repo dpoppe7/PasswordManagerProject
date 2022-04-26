@@ -44,7 +44,7 @@ class UserDataRepository private constructor(context: Context) {
         userData.id = userDataDao.addUserData(userData)
     }
 
-    fun deleteUserData(userData: UserData) = userDataDao.deleteUserData(userData)
+    fun deleteUserData(userID: Long) = userDataDao.deleteUserData(userID)
 
     fun blowItUp() = userDataDao.blowItUp()
 

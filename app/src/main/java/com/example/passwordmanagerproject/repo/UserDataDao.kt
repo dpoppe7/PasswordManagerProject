@@ -23,8 +23,8 @@ interface UserDataDao {
     @Update
     fun updateUserData(userData: UserData)
 
-    @Delete
-    fun deleteUserData(userData: UserData)
+    @Query("DELETE FROM UserData WHERE account_UID = :id")
+    fun deleteUserData(id: Long)
 
     @Query("DELETE FROM UserData")
     fun blowItUp()

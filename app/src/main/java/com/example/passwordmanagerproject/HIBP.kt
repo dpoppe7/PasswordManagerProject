@@ -6,13 +6,11 @@ import android.net.Uri
 import android.util.Log
 import com.android.volley.Request
 import com.android.volley.VolleyError
-import com.android.volley.toolbox.JsonObjectRequest
 import com.android.volley.toolbox.Volley
-import org.json.JSONException
-import org.json.JSONObject
+import com.android.volley.toolbox.*
 
 
-//const val WEBAPI_BASE_URL = "https://api.pwnedpasswords.com/range/"
+const val WEBAPI_URL = "https://api.pwnedpasswords.com/range/"
 const val API_KEY = "7a1756d3fa99428889c6fce797baedda"
 
 
@@ -20,46 +18,57 @@ class HIBP (context: Context){
 
 
     interface OnSuffixReceivedListener {
-        fun onSuffixReceived(suffixList: JSONObject)
-        fun onErrorResponse(error: VolleyError)
+        fun onSuffixReceived(suffixList: String){}
+        fun onErrorResponse(error: VolleyError){}
 
     }
-
+    var wasPwned = false
     private val hashUtils = HashUtils
-    private lateinit var hashedPassword: String
-
     private var requestQueue = Volley.newRequestQueue(context)
+    var suffixList= Array(0){""}
+    var prefix = ""
+    var suffix = ""
 
-    fun testPassword(password: String): Boolean{
-
-        hashedPassword= hashUtils.sha1(password)
-        var prefix = hashedPassword.subSequence(0,4)
-        var suffix = hashedPassword.subSequence(5, 34)
-        //send prefix to api
-
-        //api returns a list of suffixes
-
-        // for i in list of suffixes, test suffix.
-
-
-        //return if true or not
-
-      return  true
+    fun testPassword(password: String, listener: OnSuffixReceivedListener){
+        wasPwned = false
+        prefix = password.subSequence(0,5).toString()
+        suffix = password.subSequence(5, 40).toString()
+        fetchHashes(prefix,listener)
     }
-    fun fetchQuestions(prefix: String, listener: OnSuffixReceivedListener) {
-        val url = Uri.parse(WEBAPI_BASE_URL).buildUpon()
+
+    private fun fetchHashes(prefix: String, listener: OnSuffixReceivedListener) {
+        val url = Uri.parse(WEBAPI_URL).buildUpon()
             .appendPath(prefix)
             .build().toString()
 
-        // Request questions for this subject
-        val jsObjRequest = JsonObjectRequest(
-            Request.Method.GET, url, null,
-            { response -> listener.onSuffixReceived(response)},
-            { error -> listener.onErrorResponse(error) })
+        val stringReq = StringRequest(Request.Method.GET, url,
+            { response ->
+                listener.onSuffixReceived(response.toString())
+            },
+            { error -> Log.d("sup", error.toString()) })
 
-        requestQueue.add(jsObjRequest)
+        requestQueue.add(stringReq)
     }
 
+    fun isPwned(): Boolean{
+        var counter = 0;
+        while (counter in suffixList.indices && !wasPwned)
+        {
+            if(suffix == suffixList[counter])
+                wasPwned = true
+            counter++
+        }
+        return wasPwned
+    }
 
+    fun cleanSuffixes(suffixList: Array<String>): Array<String>
+    {
+        val tempArray = suffixList
+        for(i in suffixList.indices)
+        {
+            tempArray[i] = suffixList[i].subSequence(0,35).toString()
+        }
+        return tempArray
+    }
 
 }

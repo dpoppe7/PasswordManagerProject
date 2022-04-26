@@ -16,7 +16,7 @@ class UserDataViewModel(application: Application): AndroidViewModel(application)
 
         fun addUserData(userData: UserData) = userDataRepo.addUserData(userData)
 
-        fun deleteUserData(userData: UserData) = userDataRepo.deleteUserData(userData)
+        fun deleteUserData(userID: Long) = userDataRepo.deleteUserData(userID)
 
         fun blowItUp() = userDataRepo.blowItUp()
     }

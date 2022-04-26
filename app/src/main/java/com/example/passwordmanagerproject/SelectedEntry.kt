@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.preference.PreferenceFragmentCompat
@@ -86,11 +87,9 @@ class SelectedEntry : AppCompatActivity() {
                 true
             }
             R.id.delete -> {
-               // To do: Instead of opening a new activity, Update current activity.
-               //        Delete selected entry data and display "Entry Deleted. Undo"
-               // replace this:
-               /*val intent = Intent(this, DeleteEntry::class.java)
-                startActivity(intent)*/
+                userDataViewModel.deleteUserData(userData.id)
+                Toast.makeText(this, "Account Deleted", Toast.LENGTH_SHORT).show()
+               finish()
 
                 true
             }

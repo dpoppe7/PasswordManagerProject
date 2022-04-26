@@ -1,5 +1,6 @@
 package com.example.passwordmanagerproject
 
+import android.content.Context
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -8,6 +9,7 @@ import android.text.TextWatcher
 
 import android.widget.Button
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import com.google.android.material.snackbar.Snackbar
 
@@ -54,31 +56,29 @@ class CreatePINActivity : AppCompatActivity() {
     private fun checkPIN(){
         val pin1 = findViewById<EditText>(R.id.create_pin_edit_text)
         val pin2 = findViewById<EditText>(R.id.pin_confirmation_edit_text)
-        val pinLength = pin1.toString().length
-        //val dialog = WarningDialogFrag()
+        val pinLength = pin1.text.toString().length
 
 
 //        first check if 5 numbers long then check if ->
 //            cross check the edit texts to see if they are the same else ->
         if (pinLength != 5){
-            //dialog.show(supportFragmentManager, "warning_frag")
-
             Toast.makeText(applicationContext, R.string.warning_frag, Toast.LENGTH_SHORT).show()
         }
         else {
-            if (pin1.toString() != pin2.toString()) {
-                //dialog.show(supportFragmentManager, "warning_frag")
-
-                Toast.makeText(applicationContext, R.string.warning_frag, Toast.LENGTH_SHORT).show()
-
+            if (pin1.text.toString() != pin2.text.toString()) {
+                Toast.makeText(applicationContext, R.string.no_match, Toast.LENGTH_SHORT).show()
             }
             else {
+                //save PIN for later login
+                val pref = getSharedPreferences("login", Context.MODE_PRIVATE)
+                val editor = pref.edit()
+                editor.putString("password", pin1.text.toString())
+                editor.apply()
+
                 val intent = Intent(this, LoginActivity::class.java)
                 startActivity(intent)
             }
         }
-
-//              save PIN for later login
     }
 
 }

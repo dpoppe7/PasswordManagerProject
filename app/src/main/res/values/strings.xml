@@ -47,7 +47,7 @@
     <string name="short_pin">PIN too short</string>
     <string name="no_match">PIN does not match</string>
     <string name="warning">Invalid PIN</string>
-    <string name="warning_frag">Warning</string>
+    <string name="warning_frag">Pin must be 5 digits.</string>
 
     <!-- Main Activity -->
     <string name="no_entries">No entries yet.\nTo add new Entry press \'+\' button.</string>

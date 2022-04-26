@@ -45,16 +45,23 @@
         android:text="@string/pin_length_req"
         />
 
-    <EditText
-        android:id="@+id/create_pin_edit_text"
-        android:layout_width="148dp"
+    <LinearLayout
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:hint="@string/PIN_example"
-        android:inputType="numberPassword"
-        android:maxLength="5"
-        android:textSize="20sp"
-        android:letterSpacing="0.25"
-        android:gravity="center_horizontal"/>
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/create_pin_edit_text"
+            android:layout_width="148dp"
+            android:layout_height="wrap_content"
+            android:hint="@string/PIN_example"
+            android:inputType="numberPassword"
+            android:maxLength="5"
+            android:textSize="20sp"
+            android:letterSpacing="0.25"
+            android:gravity="center_horizontal"/>
+
+    </LinearLayout>
 
     <TextView
         android:layout_width="wrap_content"

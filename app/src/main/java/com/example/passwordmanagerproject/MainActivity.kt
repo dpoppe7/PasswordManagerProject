@@ -1,25 +1,20 @@
 package com.example.passwordmanagerproject
 
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
-import com.example.passwordmanagerproject.model.Account
-import com.example.passwordmanagerproject.model.AccountInfo
-import androidx.recyclerview.widget.GridLayoutManager
+import android.preference.PreferenceManager
+import android.view.*
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.TextView
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.ViewModelProvider
 import com.example.passwordmanagerproject.model.UserData
-
 import com.example.passwordmanagerproject.viewmodel.UserDataViewModel
+
 
 class MainActivity : AppCompatActivity() {
     private lateinit var optionsMenu: Menu
@@ -48,6 +43,17 @@ class MainActivity : AppCompatActivity() {
 
 
     }
+
+    override fun onStart() {
+        super.onStart()
+        val defPref = getSharedPreferences("login", Context.MODE_PRIVATE)
+        val password = defPref.getString("password", "")
+        if (password!!.isEmpty()) {
+            startActivity(Intent(this@MainActivity, LoginActivity::class.java))
+            finish()
+        }
+    }
+
     private fun updateActivity(entriesList: List<UserData>) {
         if (entriesList.isEmpty()){
             showEntriesLayout.visibility = View.GONE

@@ -39,6 +39,7 @@
         />
 
     <EditText
+        android:id="@+id/enterLogin"
         android:layout_width="155dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"

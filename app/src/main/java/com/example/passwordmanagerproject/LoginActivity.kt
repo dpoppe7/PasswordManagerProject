@@ -1,23 +1,45 @@
 package com.example.passwordmanagerproject
 
-import com.google.android.material.snackbar.Snackbar
+import android.content.Context
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
+import android.content.SharedPreferences
 import android.os.Bundle
-import android.os.PersistableBundle
+import android.preference.PreferenceManager
 import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.text.isDigitsOnly
+
 
 class LoginActivity : AppCompatActivity() {
+    private lateinit var prefs: SharedPreferences
+    private lateinit var passwordView: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.login_activity)
 
-        val button = findViewById<Button>(R.id.login_button)
+        val button = findViewById<Button>(R.id.login_button)    //login button
         button.setOnClickListener{
+            passwordView = findViewById(R.id.enterLogin)
+            val password = passwordView.text.toString()
 
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
+            if (password.length != 5) {
+                Toast.makeText(applicationContext, "PIN must be 5 digits.", Toast.LENGTH_SHORT).show()
+            }
+            else {
+                val pref = getSharedPreferences("login", Context.MODE_PRIVATE)
+                val editor = pref.edit()
+                editor.putString("password", password)
+                editor.apply()
+
+                startMain()
+            }
+
+            /*val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)*/
+
         }
 
         val createButton = findViewById<Button>(R.id.create_activity_button)
@@ -25,6 +47,12 @@ class LoginActivity : AppCompatActivity() {
             val intent = Intent(this, CreatePINActivity::class.java)
             startActivity(intent)
         }
+    }
+
+    private fun startMain(){
+        val mainIntent = Intent(this, MainActivity::class.java)
+        startActivity(mainIntent)
+        finish()
     }
 
 //    private fun validatePIN() {

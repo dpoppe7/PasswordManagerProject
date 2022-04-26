@@ -55,19 +55,21 @@ class CreatePINActivity : AppCompatActivity() {
         val pin1 = findViewById<EditText>(R.id.create_pin_edit_text)
         val pin2 = findViewById<EditText>(R.id.pin_confirmation_edit_text)
         val pinLength = pin1.toString().length
-        val dialog = WarningDialogFrag()
+        //val dialog = WarningDialogFrag()
 
 
 //        first check if 5 numbers long then check if ->
 //            cross check the edit texts to see if they are the same else ->
         if (pinLength != 5){
+            //dialog.show(supportFragmentManager, "warning_frag")
 
-            dialog.show(supportFragmentManager, "warning_frag")
-
+            Toast.makeText(applicationContext, R.string.warning_frag, Toast.LENGTH_SHORT).show()
         }
         else {
             if (pin1.toString() != pin2.toString()) {
-                dialog.show(supportFragmentManager, "warning_frag")
+                //dialog.show(supportFragmentManager, "warning_frag")
+
+                Toast.makeText(applicationContext, R.string.warning_frag, Toast.LENGTH_SHORT).show()
 
             }
             else {

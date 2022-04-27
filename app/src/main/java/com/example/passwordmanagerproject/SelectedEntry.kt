@@ -35,11 +35,6 @@ class SelectedEntry : AppCompatActivity() {
     companion object {
         const val EXTRA_ACCOUNT_ID = "com.example.passwordmanagerproject.account_id"
         const val EXTRA_ACCOUNT_NAME = "com.example.passwordmanagerproject.account_name"
-        const val EXTRA_ACCOUNT_INFO_ID = "com.example.passwordmanagerproject.accountinfo_id"
-        const val EXTRA_ACCOUNT_INFO_USERID = "com.example.passwordmanagerproject.accountinfo_acctUserID"
-        const val EXTRA_ACCOUNT_INFO_USERPASSWORD = "com.example.passwordmanagerproject.accountinfo_acctUserPassword"
-        const val EXTRA_ACCOUNT_INFO_ISPWNED = "com.example.passwordmanagerproject.accountinfo_isPwned"
-        const val EXTRA_ACCOUNT_INFO_IDNUM = "com.example.passwordmanagerproject.accountinfo_acctidnum"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,20 +51,15 @@ class SelectedEntry : AppCompatActivity() {
 
 
 
-        val tempUserData = userDataViewModel.getUserData(accountUID)
-        if (tempUserData != null) {
-            userData = tempUserData
-            setTitle(userData.acctName)
-            accountTextView.text = userData.acctName
-            usernameTextView.text = userData.acctID
-            passwordTextView.text = userData.acctPassword
-        }
-       /* accountInfo = AccountInfo(  accountInfo_ID,
-                                    accountInfo_acctUserID!!,
-                                    accountInfo_acctUserPassword!!,
-                                    accountInfo_IsPwned,
-                                    accountInfo_acctIDNum  )*/
-
+        val tempUserData = userDataViewModel.getUserDataLiveData(accountUID)
+        tempUserData.observe(this, {userData ->
+            if (userData != null) {
+                setTitle(userData.acctName)
+                accountTextView.text = userData.acctName
+                usernameTextView.text = userData.acctID
+                passwordTextView.text = userData.acctPassword
+            }
+        })
 
     }
 

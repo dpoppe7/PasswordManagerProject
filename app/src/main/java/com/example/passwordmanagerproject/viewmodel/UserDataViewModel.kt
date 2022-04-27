@@ -12,7 +12,11 @@ class UserDataViewModel(application: Application): AndroidViewModel(application)
 
         val userDataList: List<UserData> = userDataRepo.getUserDataList()
 
+        val userDataLiveDataList: LiveData<List<UserData>> = userDataRepo.getUserDataLiveDataList()
+
         fun getUserData(userID: Long): UserData? = userDataRepo.getUserData(userID)
+
+        fun getUserDataLiveData(userID: Long): LiveData<UserData?> = userDataRepo.getUserDataLiveData(userID)
 
         fun addUserData(userData: UserData) = userDataRepo.addUserData(userData)
 

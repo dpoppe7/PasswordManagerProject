@@ -56,6 +56,7 @@ class AddEntry : AppCompatActivity() {
                     isPwned = haveIbeenPwned.wasPwned
             ))
             Toast.makeText(this@AddEntry, "Addition Successful", Toast.LENGTH_SHORT).show()
+            finish()
         }
 
         override fun onErrorResponse(error: VolleyError) {

@@ -9,6 +9,7 @@ import android.preference.PreferenceManager
 import android.view.*
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -38,10 +39,19 @@ class MainActivity : AppCompatActivity() {
         entryRecyclerView.layoutManager = LinearLayoutManager(applicationContext)
 
 
+
+        userDataViewModel.userDataLiveDataList.observe(
+            this, { userDataList ->
+                updateActivity(userDataList)
+            }
+        )
+
+
+
+
+
         // Show the entries
-        updateActivity(userDataViewModel.userDataList)
-
-
+        //updateActivity(userDataViewModel.userDataList)
     }
 
     override fun onStart() {
@@ -53,6 +63,9 @@ class MainActivity : AppCompatActivity() {
             finish()
         }
     }
+
+
+
 
     private fun updateActivity(entriesList: List<UserData>) {
         if (entriesList.isEmpty()){
@@ -93,6 +106,8 @@ class MainActivity : AppCompatActivity() {
             R.id.blow_it_up ->
             {
                 userDataViewModel.blowItUp()
+                finish()
+                startActivity(getIntent())
                 true
             }
             else -> super.onOptionsItemSelected(item)

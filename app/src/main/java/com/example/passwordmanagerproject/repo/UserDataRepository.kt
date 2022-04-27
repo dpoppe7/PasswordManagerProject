@@ -39,6 +39,7 @@ class UserDataRepository private constructor(context: Context) {
 
      fun getUserDataList(): List<UserData> = userDataDao.getUserDataList()
 
+    fun getUserDataLiveDataList(): LiveData<List<UserData>> = userDataDao.getUserDataLiveDataList()
 
     fun addUserData(userData: UserData) {
         userData.id = userDataDao.addUserData(userData)
@@ -49,6 +50,8 @@ class UserDataRepository private constructor(context: Context) {
     fun blowItUp() = userDataDao.blowItUp()
 
     fun getUserData(userDataID: Long): UserData? = userDataDao.getUserData(userDataID)
+
+    fun getUserDataLiveData(userDataID: Long): LiveData<UserData?> = userDataDao.getUserDataLiveData(userDataID)
 
     fun updateUserData(userData: UserData) = userDataDao.updateUserData(userData)
 

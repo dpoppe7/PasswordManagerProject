@@ -3,17 +3,18 @@
 
     <SwitchPreferenceCompat
         app:key="dark_theme"
+        android:defaultValue="false"
         app:title="@string/pref_title_theme" />
 
     <!-- Modify these preference files -->
 
-    <EditTextPreference
+    <Preference
         app:key="default_changePIN"
         app:title="@string/pref_title_changePIN">
         <intent
         android:targetPackage="com.example.passwordmanagerproject"
         android:targetClass="com.example.passwordmanagerproject.CreatePINActivity"/>
-    </EditTextPreference>
+    </Preference>
 
 
 

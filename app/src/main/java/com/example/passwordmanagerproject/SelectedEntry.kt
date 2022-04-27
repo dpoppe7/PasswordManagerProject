@@ -79,11 +79,7 @@ class SelectedEntry : AppCompatActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
-            R.id.edit -> {
-                /*val intent = Intent(this, EditEntry::class.java)
-                startActivity(intent)*/
-                true
-            }
+
             R.id.delete -> {
                 userDataViewModel.deleteUserData(userData.id)
                 Toast.makeText(this, "Account Deleted", Toast.LENGTH_SHORT).show()

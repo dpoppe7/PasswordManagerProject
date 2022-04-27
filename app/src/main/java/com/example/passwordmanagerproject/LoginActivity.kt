@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.system.Os.remove
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -114,6 +115,7 @@ class LoginActivity : AppCompatActivity() {
         val mainIntent = Intent(this, MainActivity::class.java)
         startActivity(mainIntent)
         finish()
+        Log.d("check", "I got here")
     }
 
 }

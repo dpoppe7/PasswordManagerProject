@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
+import android.util.Log
 import androidx.preference.PreferenceManager
 import android.view.*
 import android.widget.ImageView
@@ -57,10 +58,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+
         val defPref = getSharedPreferences("login", Context.MODE_PRIVATE)
         val password = defPref.getString("pin", "")
         if (password!!.isEmpty()) {
             startActivity(Intent(this@MainActivity, LoginActivity::class.java))
+            Log.d("check", "made it to main")
             finish()
         }
     }

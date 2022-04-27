@@ -29,6 +29,9 @@
     <string name="edit">Edit</string>
     <string name="delete">Delete</string>
     <string name="save_button">Save</string>
+    <string name="breached_account">Breached Account</string>
+
+    <!-- Create PIN / Login -->
     <string name="welcome">Welcome</string>
     <string name="create_new_pin_text">Please create a new PIN to start using the app. PIN can be changed later.</string>
     <string name="create_pin">Create PIN:</string>

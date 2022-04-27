@@ -49,4 +49,30 @@
         android:text="Password"
         style="@style/EditText"/>
 
+    <LinearLayout
+        android:id="@+id/breached_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:layout_marginLeft="30dp"
+        android:visibility="gone"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/is_pwned_icon"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:maxWidth="40dp"
+            android:src="@drawable/is_pwned_icon"
+            android:layout_gravity="center_vertical"/>
+        <TextView
+            android:id="@+id/breached_textview"
+            android:paddingLeft="15dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/breached_account"
+            android:layout_gravity="center"
+            style="@style/TextView"/>
+    </LinearLayout>
+
 </LinearLayout>

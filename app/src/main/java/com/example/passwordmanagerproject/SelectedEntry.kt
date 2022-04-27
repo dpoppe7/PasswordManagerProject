@@ -4,6 +4,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
+import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -44,6 +47,7 @@ class SelectedEntry : AppCompatActivity() {
         accountTextView = findViewById(R.id.account_input_textview)
         usernameTextView = findViewById(R.id.username_input_textview)
         passwordTextView = findViewById(R.id.password_input_textview)
+        val breachWarningTexView = findViewById<LinearLayout>(R.id.breached_label)
 
 
         //Provides the account name
@@ -58,6 +62,10 @@ class SelectedEntry : AppCompatActivity() {
                 accountTextView.text = userData.acctName
                 usernameTextView.text = userData.acctID
                 passwordTextView.text = userData.acctPassword
+            }
+
+            if(userData!!.isPwned){
+                breachWarningTexView.visibility = View.VISIBLE
             }
         })
 

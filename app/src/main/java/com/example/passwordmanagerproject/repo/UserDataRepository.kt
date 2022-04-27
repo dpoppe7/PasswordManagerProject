@@ -30,12 +30,7 @@ class UserDataRepository private constructor(context: Context) {
     private val userDataDao = database.userDataDao()
 
 
-    init {
-        if (userDataDao.getUserDataList().isEmpty()) {
-            addTestData()
-        }
-
-    }
+    init {}
 
      fun getUserDataList(): List<UserData> = userDataDao.getUserDataList()
 
@@ -54,26 +49,4 @@ class UserDataRepository private constructor(context: Context) {
     fun getUserDataLiveData(userDataID: Long): LiveData<UserData?> = userDataDao.getUserDataLiveData(userDataID)
 
     fun updateUserData(userData: UserData) = userDataDao.updateUserData(userData)
-
-
-
-    private fun addTestData() {
-
-        userDataDao.addUserData(UserData(
-            acctName = "Test",
-            acctID = "Hello",
-            acctPassword = "password123",
-            isPwned = false
-            )
-        )
-
-        userDataDao.addUserData(UserData(
-            acctName = "Test2",
-            acctID = "Hello",
-            acctPassword = "password123",
-            isPwned = true
-            )
-        )
-    }
-
 }

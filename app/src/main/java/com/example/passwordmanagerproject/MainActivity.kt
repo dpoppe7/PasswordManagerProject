@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.os.Bundle
 import android.preference.PreferenceManager
 import android.view.*
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.LiveData
@@ -120,12 +121,13 @@ class MainActivity : AppCompatActivity() {
 
         private var userData: UserData? = null
         private val userDataTextView: TextView
-        private val isPwnedTextView: TextView
-
+        //private val isPwnedTextView: TextView
+        private var isPwnedIcon: ImageView
         init {
             itemView.setOnClickListener(this)
             userDataTextView = itemView.findViewById(R.id.entry_text_view)
-            isPwnedTextView = itemView.findViewById(R.id.entry_ispwned_text_view)
+            //isPwnedTextView = itemView.findViewById(R.id.entry_ispwned_text_view)
+            isPwnedIcon = itemView.findViewById(R.id.is_pwned_icon)
         }
 
         fun bind(userData: UserData, position: Int) {
@@ -133,11 +135,13 @@ class MainActivity : AppCompatActivity() {
             userDataTextView.text = userData.acctName
 
             if(userData.isPwned){
-                isPwnedTextView.text = getString(R.string.breach_found)
+                //isPwnedTextView.text = getString(R.string.breach_found)
+                isPwnedIcon.setImageDrawable(getDrawable(R.drawable.is_pwned_icon))
             }
 
             // Background color
             userDataTextView.setBackgroundColor(Color.DKGRAY)
+            isPwnedIcon.setBackgroundColor(Color.DKGRAY)
         }
 
         override fun onClick(view: View) {

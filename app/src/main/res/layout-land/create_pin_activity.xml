@@ -65,7 +65,8 @@
             android:textSize="20sp"
             app:layout_constraintBottom_toBottomOf="@+id/create_pin_edit_text"
             app:layout_constraintStart_toStartOf="@+id/confirm_text_view"
-            app:layout_constraintTop_toTopOf="@+id/create_pin_edit_text" />
+            app:layout_constraintTop_toTopOf="@+id/create_pin_edit_text"
+            android:importantForAutofill="no" />
 
 
         <Button
@@ -73,7 +74,6 @@
             android:layout_width="362dp"
             android:layout_height="70dp"
             android:layout_gravity="center_horizontal"
-            android:onClick="onCreatePINClick"
             android:text="@string/create_pin_button"
             android:textSize="30sp"
             android:layout_marginTop="10dp"

@@ -4,6 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.system.Os.remove
+import android.view.Menu
+import android.view.MenuItem
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
@@ -17,6 +20,7 @@ import androidx.lifecycle.ViewModelProvider
 class LoginActivity : AppCompatActivity() {
     private lateinit var prefs: SharedPreferences
     private lateinit var pinView: EditText
+    private lateinit var optionsMenu: Menu
 
     private val userDataViewModel: UserDataViewModel by lazy {
         ViewModelProvider(this).get(UserDataViewModel::class.java)
@@ -66,6 +70,28 @@ class LoginActivity : AppCompatActivity() {
             }
         )
 
+    }
+
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.login_appbar_menu, menu)
+        optionsMenu = menu!!
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.reset_app -> {
+                prefs = getSharedPreferences("login", Context.MODE_PRIVATE)
+                userDataViewModel.blowItUp()
+                prefs.edit().remove("pin").apply()
+                Toast.makeText(this, "App Reset", Toast.LENGTH_SHORT).show()
+                finish()
+                startActivity(intent)
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
     }
 
     private fun updateActivity(entriesList: List<UserData>) {

@@ -31,9 +31,6 @@ class CreatePINActivity : AppCompatActivity() {
         button.setOnClickListener{
 
             checkPIN()
-
-//            val intent = Intent(this, LoginActivity::class.java)
-//            startActivity(intent)
         }
 
     }
@@ -72,10 +69,10 @@ class CreatePINActivity : AppCompatActivity() {
                 //save PIN for later login
                 val pref = getSharedPreferences("login", Context.MODE_PRIVATE)
                 val editor = pref.edit()
-                editor.putString("password", pin1.text.toString())
+                editor.putString("pin", pin1.text.toString())
                 editor.apply()
 
-                val intent = Intent(this, LoginActivity::class.java)
+                val intent = Intent(this, MainActivity::class.java)
                 startActivity(intent)
             }
         }

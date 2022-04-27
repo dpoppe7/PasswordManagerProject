@@ -46,7 +46,7 @@
     <string name="ok">OK</string>
     <string name="short_pin">PIN too short</string>
     <string name="no_match">PIN does not match</string>
-    <string name="warning">Invalid PIN</string>
+    <string name="invalid_login">Invalid PIN. Try again.</string>
     <string name="warning_frag">Pin must be 5 digits.</string>
 
     <!-- Main Activity -->

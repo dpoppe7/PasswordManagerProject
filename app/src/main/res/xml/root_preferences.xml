@@ -5,9 +5,6 @@
         app:title="@string/pref_title_theme" />
 
     <!-- Modify these preference files -->
-    <EditTextPreference
-        app:key="default_clearData"
-        app:title="@string/pref_title_clear"/>
 
     <EditTextPreference
         app:key="default_changePIN"

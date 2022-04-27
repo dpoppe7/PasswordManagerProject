@@ -4,14 +4,10 @@ import android.content.Context
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
-
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
-import com.google.android.material.snackbar.Snackbar
 
 class CreatePINActivity : AppCompatActivity() {
 
@@ -25,8 +21,6 @@ class CreatePINActivity : AppCompatActivity() {
         pin1 = findViewById(R.id.create_pin_edit_text)
         pin2 = findViewById(R.id.pin_confirmation_edit_text)
 
-
-
         val button = findViewById<Button>(R.id.create_pin_button)
         button.setOnClickListener{
 
@@ -34,20 +28,6 @@ class CreatePINActivity : AppCompatActivity() {
         }
 
     }
-
-    private val textWatcher = object : TextWatcher {
-        override fun afterTextChanged(p0: Editable?) {
-        }
-
-        override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-        }
-
-        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-            pin1.toString()
-        }
-
-    }
-
 
     //check to see if PIN is 5 num long and that the second editText matches the first
     private fun checkPIN(){

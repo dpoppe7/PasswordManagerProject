@@ -66,8 +66,6 @@ class MainActivity : AppCompatActivity() {
     }
 
 
-
-
     private fun updateActivity(entriesList: List<UserData>) {
         if (entriesList.isEmpty()){
             showEntriesLayout.visibility = View.GONE

@@ -58,7 +58,7 @@ class MainActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         val defPref = getSharedPreferences("login", Context.MODE_PRIVATE)
-        val password = defPref.getString("password", "")
+        val password = defPref.getString("pin", "")
         if (password!!.isEmpty()) {
             startActivity(Intent(this@MainActivity, LoginActivity::class.java))
             finish()

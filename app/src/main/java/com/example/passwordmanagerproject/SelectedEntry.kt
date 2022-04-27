@@ -24,6 +24,7 @@ class SelectedEntry : AppCompatActivity() {
     private lateinit var accountTextView: TextView
     private lateinit var usernameTextView: TextView
     private lateinit var passwordTextView: TextView
+    var accountUID: Long = 0
 
 
 
@@ -51,7 +52,7 @@ class SelectedEntry : AppCompatActivity() {
 
 
         //Provides the account name
-        val accountUID = intent.getLongExtra(EXTRA_ACCOUNT_ID, 0)
+        accountUID = intent.getLongExtra(EXTRA_ACCOUNT_ID, 0)
 
 
 
@@ -64,7 +65,7 @@ class SelectedEntry : AppCompatActivity() {
                 passwordTextView.text = userData.acctPassword
             }
 
-            if(userData!!.isPwned){
+            if(userData?.isPwned == true){
                 breachWarningTexView.visibility = View.VISIBLE
             }
         })
@@ -81,10 +82,9 @@ class SelectedEntry : AppCompatActivity() {
         return when (item.itemId) {
 
             R.id.delete -> {
-                userDataViewModel.deleteUserData(userData.id)
+                userDataViewModel.deleteUserData(accountUID)
                 Toast.makeText(this, "Account Deleted", Toast.LENGTH_SHORT).show()
                finish()
-
                 true
             }
             else -> super.onOptionsItemSelected(item)
